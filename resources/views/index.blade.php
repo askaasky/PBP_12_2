@@ -22,74 +22,6 @@ Every story needs a reader. Every reader deserves a place to remember the storie
 <a href="/create" class="btn btn-add">
 + Add Reading
 </a>
-<form method="GET" action="/">
-<div class="filter-card">
-<div class="row align-items-end">
-<div class="col-md-4">
-<label class="form-label fw-bold">
-Status
-</label>
-<select name="status" class="form-select">
-<option value="All">All</option>
-<option value="Ongoing"
-{{ request('status')=='Ongoing' ? 'selected' : '' }}>
-Ongoing
-</option>
-<option value="Completed"
-{{ request('status')=='Completed' ? 'selected' : '' }}>
-Completed
-</option>
-<option value="Waiting"
-{{ request('status')=='Waiting' ? 'selected' : '' }}>
-Waiting
-</option>
-</select>
-</div>
-<div class="col-md-4">
-<label class="form-label fw-bold">
-Type
-
-</label>
-
-<select name="type" class="form-select">
-
-<option value="All">All</option>
-
-<option value="Manga"
-{{ request('type')=='Manga' ? 'selected' : '' }}>
-Manga
-</option>
-
-<option value="Manhwa"
-{{ request('type')=='Manhwa' ? 'selected' : '' }}>
-Manhwa
-</option>
-
-<option value="Manhua"
-{{ request('type')=='Manhua' ? 'selected' : '' }}>
-Manhua
-</option>
-
-</select>
-
-</div>
-
-<div class="col-md-4">
-
-<button class="btn btn-dark w-100">
-
-Filter
-
-</button>
-
-</div>
-
-</div>
-
-</div>
-
-</form>
-
 </div>
 
 <div class="right-box">
@@ -109,46 +41,6 @@ Your Reading Companion
 </div>
 
 <hr class="my-4">
-
-<div class="row g-3">
-
-<div class="col-md-4">
-
-<div class="stats-card">
-
-<small>Total</small>
-
-<h3>{{ $total ?? 0 }}</h3>
-
-</div>
-
-</div>
-
-<div class="col-md-4">
-
-<div class="stats-card">
-
-<small>Ongoing</small>
-
-<h3>{{ $ongoing ?? 0 }}</h3>
-
-</div>
-
-</div>
-
-<div class="col-md-4">
-
-<div class="stats-card">
-
-<small>Completed</small>
-
-<h3>{{ $completed ?? 0 }}</h3>
-
-</div>
-
-</div>
-
-</div>
 
 <table class="table table-hover align-middle">
 
@@ -197,12 +89,6 @@ Your Reading Companion
 </td>
 
 <td>
-
-<a href="/edit/{{ $reading->id }}" class="btn btn-edit btn-sm">
-
-Edit
-
-</a>
 
 <form action="/delete/{{ $reading->id }}" method="POST" style="display:inline;">
 
